@@ -1,0 +1,53 @@
+SYNTHETIC DATA TEST LOG
+T01 PASS Normal input
+  expected: file=OK; records=24; alarm=13; normal=11; invalid=0; missing=none; gaps=0; errors=none
+  observed: file=OK; records=24; alarm=13; normal=11; invalid=0; missing=none; gaps=0; errors=none
+T02 PASS Missing or empty input: header only
+  expected: file=NO_DATA; records=0; alarm=0; normal=0; invalid=0; missing=none; gaps=0; errors=none
+  observed: file=NO_DATA; records=0; alarm=0; normal=0; invalid=0; missing=none; gaps=0; errors=none
+T03 PASS Constraint violation: value 150
+  expected: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:OUT_OF_RANGE:value
+  observed: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:OUT_OF_RANGE:value
+T04 PASS Value below range: -1
+  expected: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:OUT_OF_RANGE:value
+  observed: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:OUT_OF_RANGE:value
+T05 PASS Threshold out of range: 101
+  expected: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:OUT_OF_RANGE:threshold
+  observed: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:OUT_OF_RANGE:threshold
+T06 PASS Blank value field
+  expected: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:MISSING:value
+  observed: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:MISSING:value
+T07 PASS Missing middle sample 0005 (NORMAL)
+  expected: file=OK; records=23; alarm=13; normal=10; invalid=0; missing=SAMPLE-0005; gaps=1; errors=none
+  observed: file=OK; records=23; alarm=13; normal=10; invalid=0; missing=SAMPLE-0005; gaps=1; errors=none
+T08 PASS Missing last sample 0024 (ALARM)
+  expected: file=OK; records=23; alarm=12; normal=11; invalid=0; missing=SAMPLE-0024; gaps=0; errors=none
+  observed: file=OK; records=23; alarm=12; normal=11; invalid=0; missing=SAMPLE-0024; gaps=0; errors=none
+T09 PASS Non-numeric value
+  expected: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:NOT_NUMBER:value
+  observed: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:NOT_NUMBER:value
+T10 PASS NaN value
+  expected: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:NOT_NUMBER:value
+  observed: file=OK; records=24; alarm=13; normal=10; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:NOT_NUMBER:value
+T11 PASS Boundary: value 0
+  expected: file=OK; records=24; alarm=13; normal=11; invalid=0; missing=none; gaps=0; errors=none
+  observed: file=OK; records=24; alarm=13; normal=11; invalid=0; missing=none; gaps=0; errors=none
+T12 PASS Boundary: value 100 (alarm)
+  expected: file=OK; records=24; alarm=14; normal=10; invalid=0; missing=none; gaps=0; errors=none
+  observed: file=OK; records=24; alarm=14; normal=10; invalid=0; missing=none; gaps=0; errors=none
+T13 PASS Value equals threshold
+  expected: file=OK; records=24; alarm=13; normal=11; invalid=0; missing=none; gaps=0; errors=none
+  observed: file=OK; records=24; alarm=13; normal=11; invalid=0; missing=none; gaps=0; errors=none
+T14 PASS Duplicate sample
+  expected: file=OK; records=25; alarm=13; normal=11; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:DUPLICATE_ID
+  observed: file=OK; records=25; alarm=13; normal=11; invalid=1; missing=none; gaps=0; errors=SAMPLE-0001:DUPLICATE_ID
+T15 PASS Zero-byte file
+  expected: file=EMPTY_FILE; records=0; alarm=0; normal=0; invalid=0; missing=none; gaps=0; errors=none
+  observed: file=EMPTY_FILE; records=0; alarm=0; normal=0; invalid=0; missing=none; gaps=0; errors=none
+T16 PASS File does not exist
+  expected: file=FILE_NOT_FOUND; records=0; alarm=0; normal=0; invalid=0; missing=none; gaps=0; errors=none
+  observed: file=FILE_NOT_FOUND; records=0; alarm=0; normal=0; invalid=0; missing=none; gaps=0; errors=none
+T17 PASS mock-input.json matches practice CSV
+  expected: identical
+  observed: identical
+TOTAL: 17/17 passed
